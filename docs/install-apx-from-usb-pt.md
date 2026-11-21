@@ -68,7 +68,9 @@ cada família de hardware real. Limites técnicos e evidência datada:
 
 O instalador inclui o ciclo portátil v4: preparação, instalação pela recuperação,
 arranque, retorno ao Hub e remoção com recuperação do espaço. Depois de instalar
-APX nesse PC, regista uma ISO oficial Windows x64 e, se necessário, os drivers
-desse hardware. O Hub pede uma confirmação separada antes de instalar/reiniciar.
+APX e entrar na GUI, abre Environments → Criar → Windows. Aí podes escolher a
+ISO, colar o SHA-256 oficial, escolher a edição detetada e adicionar drivers por
+pasta, ZIP ou TAR, sem consola. O Hub pede uma confirmação separada antes de
+instalar/reiniciar.
 Ver [instruções e âmbito do Windows portátil](portable-native-v4-development.md#using-it-on-the-future-pc).
 Esta implementação não instalou Windows nem alterou o PC de desenvolvimento.

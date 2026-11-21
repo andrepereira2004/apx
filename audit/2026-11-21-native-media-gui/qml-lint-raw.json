@@ -1,0 +1,2599 @@
+{
+  "filename": "/root/apx-host-development-mode-v1/apx/config/environment-shell-v1/quickshell/apx/shell.qml",
+  "success": false,
+  "warnings": [
+    {
+      "charOffset": 267747,
+      "column": 9,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5420,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 271425,
+      "column": 9,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5493,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 286893,
+      "column": 5,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5794,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 289670,
+      "column": 9,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5875,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 292223,
+      "column": 9,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5927,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 293560,
+      "column": 5,
+      "id": "uncreatable-type",
+      "length": 11,
+      "line": 5966,
+      "message": "Type PanelWindow is not creatable.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 272746,
+      "column": 9,
+      "id": "unqualified",
+      "length": 7,
+      "line": 5523,
+      "message": "unknown grouped property scope margins.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 287087,
+      "column": 9,
+      "id": "unqualified",
+      "length": 7,
+      "line": 5799,
+      "message": "unknown grouped property scope margins.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 3712,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 89,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 4719,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 105,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 6398,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 138,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 6716,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 144,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 8238,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 172,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 8558,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 178,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 10861,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 224,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 11179,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 230,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 97015,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 1773,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 179469,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3576,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 189843,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3837,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 194483,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3928,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 195067,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3940,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 195587,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3953,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 196124,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3966,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 196817,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3981,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 197511,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 3996,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 198109,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4010,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 198972,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4029,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 199244,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4035,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 200309,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4058,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 200769,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4071,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 201051,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4077,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 201405,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4086,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 201915,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4105,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 202447,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4120,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 204007,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4149,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 205072,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4174,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 205870,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4190,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 207293,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4215,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 208560,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4240,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 210318,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4277,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 210876,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4288,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 212085,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4313,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 212858,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4335,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 216902,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4438,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 217214,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4448,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 221701,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4541,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 222130,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4551,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 224477,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4588,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 242104,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4847,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 245161,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4904,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 246278,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4928,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 247061,
+      "column": 9,
+      "id": "signal-handler-parameters",
+      "length": 8,
+      "line": 4950,
+      "message": "Type QProcess::ExitStatus of parameter exitStatus in signal called exited was not found, but is required to compile onExited. Did you add all imports and dependencies?",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 272746,
+      "column": 9,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 5523,
+      "message": "Type margins is used but it is not resolved",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 287087,
+      "column": 9,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 5799,
+      "message": "Type margins is used but it is not resolved",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 288,
+      "column": 1,
+      "id": "unused-imports",
+      "length": 6,
+      "line": 14,
+      "message": "Unused import",
+      "suggestions": [],
+      "type": "info"
+    },
+    {
+      "charOffset": 314,
+      "column": 1,
+      "id": "unused-imports",
+      "length": 6,
+      "line": 15,
+      "message": "Unused import",
+      "suggestions": [],
+      "type": "info"
+    },
+    {
+      "charOffset": 58018,
+      "column": 48,
+      "id": "missing-property",
+      "length": 25,
+      "line": 969,
+      "message": "Member \"keyboardActivationPending\" not found on type \"QQuickItem\"",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 77914,
+      "column": 101,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 1367,
+      "message": "Type \"qs::wayland::toplevel_management::Toplevel\" of property \"wayland\" not found. This is likely due to a missing dependency entry or a type not being exposed declaratively.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 77949,
+      "column": 136,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 1367,
+      "message": "Type \"qs::wayland::toplevel_management::Toplevel\" of property \"wayland\" not found. This is likely due to a missing dependency entry or a type not being exposed declaratively.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 78524,
+      "column": 140,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 1375,
+      "message": "Type \"qs::wayland::toplevel_management::Toplevel\" of property \"wayland\" not found. This is likely due to a missing dependency entry or a type not being exposed declaratively.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 78558,
+      "column": 174,
+      "id": "unresolved-type",
+      "length": 7,
+      "line": 1375,
+      "message": "Type \"qs::wayland::toplevel_management::Toplevel\" of property \"wayland\" not found. This is likely due to a missing dependency entry or a type not being exposed declaratively.",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 56443,
+      "column": 57,
+      "id": "unqualified",
+      "length": 20,
+      "line": 927,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 56443,
+          "column": 57,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 927,
+          "message": "controlPageCapturing is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "root."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 57212,
+      "column": 28,
+      "id": "missing-property",
+      "length": 6,
+      "line": 945,
+      "message": "Member \"radius\" not found on type \"Slider\"",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 64391,
+      "column": 21,
+      "id": "unqualified",
+      "length": 7,
+      "line": 1100,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 64391,
+          "column": 21,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 1100,
+          "message": "surface is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 64449,
+      "column": 20,
+      "id": "unqualified",
+      "length": 12,
+      "line": 1101,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 64449,
+          "column": 20,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 1101,
+          "message": "fullyVisible is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 64635,
+      "column": 21,
+      "id": "unqualified",
+      "length": 7,
+      "line": 1105,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 64635,
+          "column": 21,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 1105,
+          "message": "pointer is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 64711,
+      "column": 20,
+      "id": "unqualified",
+      "length": 12,
+      "line": 1106,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 64711,
+          "column": 20,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 1106,
+          "message": "fullyVisible is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 74017,
+      "column": 49,
+      "id": "unqualified",
+      "length": 20,
+      "line": 1289,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 74017,
+          "column": 49,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 1289,
+          "message": "controlPageCapturing is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "root."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 74251,
+      "column": 94,
+      "id": "missing-property",
+      "length": 25,
+      "line": 1291,
+      "message": "Member \"keyboardActivationPending\" not found on type \"QQuickItem\"",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 235589,
+      "column": 32,
+      "id": "unqualified",
+      "length": 19,
+      "line": 4742,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 235589,
+          "column": 32,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 4742,
+          "message": "controlCenterButton is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "root."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 238760,
+      "column": 32,
+      "id": "unqualified",
+      "length": 14,
+      "line": 4813,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 238760,
+          "column": 32,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 4813,
+          "message": "calendarButton is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "root."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 311407,
+      "column": 93,
+      "id": "missing-property",
+      "length": 5,
+      "line": 6246,
+      "message": "Member \"title\" not found on type \"QQuickItem\"",
+      "suggestions": [],
+      "type": "warning"
+    },
+    {
+      "charOffset": 320803,
+      "column": 106,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6385,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 320803,
+          "column": 106,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6385,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 320849,
+      "column": 152,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6385,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 320849,
+          "column": 152,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6385,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 321140,
+      "column": 148,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6386,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 321140,
+          "column": 148,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6386,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 324618,
+      "column": 141,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6433,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 324618,
+          "column": 141,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6433,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 325136,
+      "column": 51,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6440,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 325136,
+          "column": 51,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6440,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 325162,
+      "column": 77,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6440,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 325162,
+          "column": 77,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6440,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 325640,
+      "column": 54,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6446,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 325640,
+          "column": 54,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6446,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 325681,
+      "column": 95,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6446,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 325681,
+          "column": 95,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6446,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 326139,
+      "column": 90,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6451,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 326139,
+          "column": 90,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6451,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 326293,
+      "column": 80,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6452,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 326293,
+          "column": 80,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6452,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 327934,
+      "column": 106,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6474,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 327934,
+          "column": 106,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6474,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 328428,
+      "column": 127,
+      "id": "unqualified",
+      "length": 5,
+      "line": 6477,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 328428,
+          "column": 127,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6477,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 330106,
+      "column": 47,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6509,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 330106,
+          "column": 47,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6509,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 331791,
+      "column": 51,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6530,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 331791,
+          "column": 51,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6530,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 332425,
+      "column": 51,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6537,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 332425,
+          "column": 51,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6537,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 332447,
+      "column": 73,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6537,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 332447,
+          "column": 73,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6537,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 332473,
+      "column": 99,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6537,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 332473,
+          "column": 99,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6537,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 333197,
+      "column": 89,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6545,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 333197,
+          "column": 89,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6545,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 333391,
+      "column": 124,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6546,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 333391,
+          "column": 124,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6546,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 333629,
+      "column": 96,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6548,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 333629,
+          "column": 96,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6548,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 334113,
+      "column": 195,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6550,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 334113,
+          "column": 195,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6550,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 334622,
+      "column": 91,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6556,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 334622,
+          "column": 91,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6556,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 334803,
+      "column": 126,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6557,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 334803,
+          "column": 126,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6557,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 335043,
+      "column": 98,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6559,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 335043,
+          "column": 98,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6559,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 335476,
+      "column": 194,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6561,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 335476,
+          "column": 194,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6561,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 340166,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6621,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 340166,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6621,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 340190,
+      "column": 67,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6621,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 340190,
+          "column": 67,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6621,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 340803,
+      "column": 81,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6628,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 340803,
+          "column": 81,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6628,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 340989,
+      "column": 116,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6629,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 340989,
+          "column": 116,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6629,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 341211,
+      "column": 88,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6631,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 341211,
+          "column": 88,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6631,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 341671,
+      "column": 179,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6633,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 341671,
+          "column": 179,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6633,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 342129,
+      "column": 83,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6639,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 342129,
+          "column": 83,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6639,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 342302,
+      "column": 118,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6640,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 342302,
+          "column": 118,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6640,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 342526,
+      "column": 90,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6642,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 342526,
+          "column": 90,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6642,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 342935,
+      "column": 178,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6644,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 342935,
+          "column": 178,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6644,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 348425,
+      "column": 90,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6712,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 348425,
+          "column": 90,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6712,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 349211,
+      "column": 178,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6721,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 349211,
+          "column": 178,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6721,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 349541,
+      "column": 75,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6724,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 349541,
+          "column": 75,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6724,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 356435,
+      "column": 94,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6811,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 356435,
+          "column": 94,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6811,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 357159,
+      "column": 73,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6820,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 357159,
+          "column": 73,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6820,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 357243,
+      "column": 75,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6821,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 357243,
+          "column": 75,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6821,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 357606,
+      "column": 149,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6824,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 357606,
+          "column": 149,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6824,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 361028,
+      "column": 66,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6875,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 361028,
+          "column": 66,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6875,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 361826,
+      "column": 77,
+      "id": "unqualified",
+      "length": 9,
+      "line": 6884,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 361826,
+          "column": 77,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 6884,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 379461,
+      "column": 194,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7108,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 379461,
+          "column": 194,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7108,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 380205,
+      "column": 108,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7112,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 380205,
+          "column": 108,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7112,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 380231,
+      "column": 134,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7112,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 380231,
+          "column": 134,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7112,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 380255,
+      "column": 158,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7112,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 380255,
+          "column": 158,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7112,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 380854,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7119,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 380854,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7119,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 381668,
+      "column": 69,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7128,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 381668,
+          "column": 69,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7128,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 382893,
+      "column": 46,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7142,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 382893,
+          "column": 46,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7142,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 383763,
+      "column": 109,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7151,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 383763,
+          "column": 109,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7151,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 384398,
+      "column": 92,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7158,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 384398,
+          "column": 92,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7158,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 384747,
+      "column": 122,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7162,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 384747,
+          "column": 122,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7162,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385066,
+      "column": 181,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7165,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385066,
+          "column": 181,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7165,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385399,
+      "column": 70,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7170,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385399,
+          "column": 70,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7170,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385468,
+      "column": 64,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7171,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385468,
+          "column": 64,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7171,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385739,
+      "column": 119,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7174,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385739,
+          "column": 119,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7174,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385782,
+      "column": 162,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7174,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385782,
+          "column": 162,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7174,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 385812,
+      "column": 192,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7174,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 385812,
+          "column": 192,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7174,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 397556,
+      "column": 58,
+      "id": "unqualified",
+      "length": 19,
+      "line": 7258,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 397556,
+          "column": 58,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7258,
+          "message": "environmentEditIcon is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "root."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 432700,
+      "column": 113,
+      "id": "unqualified",
+      "length": 5,
+      "line": 7671,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 432700,
+          "column": 113,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7671,
+          "message": "index is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 433054,
+      "column": 108,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7674,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 433054,
+          "column": 108,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7674,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 433580,
+      "column": 395,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7676,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 433580,
+          "column": 395,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7676,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 433638,
+      "column": 453,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7676,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 433638,
+          "column": 453,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7676,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 434062,
+      "column": 255,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7677,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 434062,
+          "column": 255,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7677,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 434445,
+      "column": 299,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7678,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 434445,
+          "column": 299,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7678,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 434466,
+      "column": 320,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7678,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 434466,
+          "column": 320,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7678,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 434682,
+      "column": 84,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7681,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 434682,
+          "column": 84,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7681,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 434924,
+      "column": 52,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7685,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 434924,
+          "column": 52,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 7685,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "featureGroup."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 455385,
+      "column": 130,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7861,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 455385,
+          "column": 130,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7861,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 455410,
+      "column": 155,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7861,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 455410,
+          "column": 155,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7861,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 455742,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7866,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 455742,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7866,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 456275,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7872,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 456275,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7872,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 456792,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 7878,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 456792,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 7878,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 485607,
+      "column": 60,
+      "id": "unqualified",
+      "length": 9,
+      "line": 8195,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 485607,
+          "column": 60,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 8195,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 485660,
+      "column": 113,
+      "id": "unqualified",
+      "length": 9,
+      "line": 8195,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 485660,
+          "column": 113,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 8195,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 486449,
+      "column": 43,
+      "id": "unqualified",
+      "length": 9,
+      "line": 8203,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 486449,
+          "column": 43,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 8203,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 486693,
+      "column": 63,
+      "id": "unqualified",
+      "length": 9,
+      "line": 8206,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 486693,
+          "column": 63,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 8206,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 487579,
+      "column": 63,
+      "id": "unqualified",
+      "length": 9,
+      "line": 8219,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 487579,
+          "column": 63,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 8219,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 565083,
+      "column": 39,
+      "id": "unqualified",
+      "length": 9,
+      "line": 9091,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 565083,
+          "column": 39,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 9091,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "shortcutRow."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 565110,
+      "column": 66,
+      "id": "unqualified",
+      "length": 9,
+      "line": 9091,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 565110,
+          "column": 66,
+          "hint": "",
+          "isAutoApplicable": true,
+          "length": 0,
+          "line": 9091,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "shortcutRow."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 577243,
+      "column": 158,
+      "id": "unqualified",
+      "length": 9,
+      "line": 9268,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 577243,
+          "column": 158,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 9268,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 577379,
+      "column": 120,
+      "id": "unqualified",
+      "length": 9,
+      "line": 9269,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 577379,
+          "column": 120,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 9269,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    },
+    {
+      "charOffset": 577608,
+      "column": 120,
+      "id": "unqualified",
+      "length": 9,
+      "line": 9270,
+      "message": "Unqualified access",
+      "suggestions": [
+        {
+          "charOffset": 577608,
+          "column": 120,
+          "hint": "You first have to give the element an id",
+          "isAutoApplicable": false,
+          "length": 0,
+          "line": 9270,
+          "message": "modelData is a member of a parent element.\n      You can qualify the access with its id to avoid this warning.\n",
+          "replacement": "<id>."
+        }
+      ],
+      "type": "warning"
+    }
+  ]
+}

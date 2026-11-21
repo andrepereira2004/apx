@@ -1,0 +1,9 @@
+{
+  "qmlformat_parse_passed": true,
+  "qmllint_parent_warnings": 155,
+  "qmllint_current_warnings": 155,
+  "added_line_diagnostics": [],
+  "new_diagnostic_categories": [],
+  "interpretation": "QuickShell metadata warnings compared with parent source in the same component directory; static checks only",
+  "gui_launched": false
+}

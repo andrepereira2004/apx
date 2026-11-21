@@ -96,12 +96,46 @@ as part of this implementation task.
 
 ## Using it on the future PC
 
-Install the graphical portable APX profile from the normal USB flow first.
-The fresh-disk installer stages the independent Recovery worker and records that
-PC's own disk/GPT/filesystem identities. An arbitrary existing Arch installation
-without that Recovery/identity is not silently repartitioned or enrolled.
+Install APX normally and enter its working graphical Hub first. Windows creation
+is a later action in **Environments → Create → Windows**; no ISO or driver needs
+to be registered during the APX installation or in a console.
 
-On that future PC's Host console, obtain the official Windows x64 ISO, compare
+1. Open **Choose ISO, edition and drivers** in the Windows creation form.
+2. Browse to the official Windows x64 ISO in the Hub's files or on a USB drive.
+   Paste the publisher's SHA256 into the form and choose **Verify ISO**.
+3. Wait for copying/verification. Choose the edition (Home, Pro, etc.) from the
+   editions actually detected in that ISO; no image index needs to be entered.
+4. If needed, add that PC's extracted driver folder or ZIP/TAR archive. Drivers
+   are optional; installer EXEs and archives without INF files are rejected.
+5. Choose **Use this selection**. Return to the same Environment form, enter its
+   name and capacity, check space and prepare Windows.
+6. A separate confirmation in the Hub starts installation and reboot. Selecting
+   or importing files never installs Windows, writes partitions or reboots.
+
+The file picker runs as the ordinary Hub user. The service receives only selected
+file bytes into its own private store; it never opens a client-supplied Host path.
+Other Environments receive no media-management socket and are rejected by peer
+identity even if they attempt to connect. Progress and cancellation are available.
+Replacing an ISO, edition or driver invalidates the prior creation preview.
+
+APX's GUI remains usable if the media service stops; its optional service does
+not gate graphical startup. Its directory socket binding survives service restart.
+Existing workload isolation is retained: files must be accessible in the Hub or
+on approved USB media, not inside another Environment's private home.
+
+WinPE returns to the Hub; opening the new Windows completes its own OOBE/account
+setup. Windows-requested restarts return to APX by default; open the same Windows
+again if its first setup needs another pass. The visible APX tray action returns
+to the Hub, elevating only its firmware helper. No APX credentials are imported.
+
+### Optional operator console
+
+The console registration command is retained for recovery/administration only.
+The normal GUI owner workflow above does not require it. An arbitrary existing
+Arch installation without the portable Recovery/identity is not enrolled by
+selecting an ISO.
+
+An operator may obtain the official Windows x64 ISO, compare
 its SHA256 with the publisher, and inspect its edition indexes with
 `wimlib-imagex info /path/to/windows.iso`. Register the chosen index:
 
@@ -118,25 +152,9 @@ special files and traversal are refused. Drivers are loaded into WinPE and added
 to the selected Windows image. No Lenovo/pilot driver, activation, account or
 personal credential is imported.
 
-In the Hub, select Windows, choose the name/capacity and check the space. Prepare
-it first; preparation builds verified per-instance media with an Arch-signed
-cross-compiler in a disposable tools root. No development package is installed
-on the Host. A separate confirmation then installs and restarts through Recovery
-and WinPE. WinPE returns to the Hub; opening the new Windows completes its own
-OOBE/account setup. Windows-requested restarts return to APX by default; open the
-same Windows again when its first-boot setup needs another pass. No unattended
-boot loop or APX password import is added.
-
-A visible APX tray action in Windows offers Return to Hub; it elevates only the
-small helper, verifies the exact APX GPT ESP and EFI path in firmware, sets APX
-first/next with readback, and restarts. The helper does not depend on localized
-BCD output, fixed boot numbers, VBScript or PowerShell inside WinPE.
-
-The Hub exposes explicit cancellation before native installation, at most two
-retries of that instance, and removal/reclaim after installation or a failed
-installation. `apx-native-windows status` provides the same durable state at the
-Host console. Root console instance commands use `--target NAME --generation
-UUID`; they are operator recovery tools, not workload permissions.
+The GUI accepts driver folders, ZIP and tar archives and normalizes only safe
+regular files before registration. No driver or installer program is executed
+on Linux, and unsigned-driver bypass flags are not used during Windows setup.
 
 ## Storage and recovery details
 
@@ -188,3 +206,28 @@ WinPE startup follows [Winpeshl.ini](https://learn.microsoft.com/en-us/windows-h
 WIM metadata and boot-index selection follow [wimlib](https://www.wimlib.net/man1/wiminfo.html).
 
 The private builder uses the official [Arch mingw-w64-gcc package](https://archlinux.org/packages/extra/x86_64/mingw-w64-gcc/); it is not added to the Host package list.
+
+## GUI media preparation — owner correction 2026-11-21
+
+The supported owner flow is APX installed and its GUI working first, then
+Environments → Create → Windows. ISO and driver selection, ISO verification,
+edition discovery/selection and source registration belong in that menu; the
+Host console is optional operator recovery, never a prerequisite for creation.
+
+A dedicated Hub-only socket receives a bounded file stream from an unprivileged
+GUI client. It never accepts a Host source path. Kernel peer credentials must
+identify the authoritative active Hub, including rechecks during upload and
+before publishing any source configuration. Only the selected public media is
+copied into private root-owned storage; no profile/credentials are copied.
+Import, inspection and source selection never queue a reboot or write a GPT.
+Heavy work has progress reporting; status remains responsive. ISO SHA256 is
+compared with the official value entered in the form; editions are discovered
+from the verified x64 WIM/ESD. Drivers may be a folder, ZIP or tar archive;
+normalization rejects traversal, links, special files, collisions and oversized
+archives. Drivers remain optional and are not executed on Linux.
+
+Source configuration is bound to the Windows preview digest. Selecting another
+ISO, edition or driver invalidates that preview and requires another space check.
+Only the portable installer provisions this service/socket/client. Workloads do
+not receive its socket, and the service independently rejects workload peers.
+This change implements sources only; no GUI/Windows installation on this PC.

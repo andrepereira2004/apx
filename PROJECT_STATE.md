@@ -1,3 +1,17 @@
+## Criação Windows totalmente no menu de Environments — 2026-11-21
+
+Correção do proprietário: primeiro APX instalado/GUI funcional; só depois criar
+Windows no menu. Implementada página ISO/edição/drivers no formulário Windows,
+com seletores de ficheiro/pasta, SHA-256 oficial, edições detetadas, drivers
+opcionais ZIP/TAR/pasta, progresso e cancelamento. Serviço recebe bytes do Hub
+autorizado, sem abrir caminhos do Host enviados pelo cliente. Socket só no Hub;
+fonte vinculada ao preview e invalidação se ISO/edição/drivers mudarem.
+Serviço opcional não impede arranque gráfico; binding por diretório tolera
+reinício. Consola é recuperação opcional, não pré-requisito do fluxo GUI.
+Código apenas para instalador futuro; sem deploy/Windows/VM/partições neste PC.
+Detalhes: `docs/portable-native-v4-development.md` e
+`audit/2026-11-21-native-media-gui/`. Validações locais sem instalação.
+
 ## Windows nativo portátil v4 implementado nas fontes — 2026-11-21
 
 Proprietário pediu apenas implementação para outro PC, sem instalar Windows nem

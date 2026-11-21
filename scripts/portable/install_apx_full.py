@@ -32,6 +32,7 @@ ADAPTERS = (
     "apx-portable-session.sh", "apx-portable-compositor.sh", "apx-portable-power.py",
     "apx-portable-media.py",
     "apx-portable-native-plan.py", "apx-portable-native.py", "install_native_v4.py",
+    "apx-native-source-service-v4.py", "apx-native-source-client-v4.py",
 )
 SERVICES = ("host-services-v1", "host-services-v2", "host-services-v3", "audio-state-v1",
             "environment-switch-v1", "system-power-v1", "environment-hardware-v1", "coordinated-update-v1")
@@ -115,10 +116,11 @@ def feature_manifest():
         'presets': {name: list(values) for name, values in features.PRESETS.items()},
         'native_applications': ['brave-bin', 'localsend-bin', 'gridcraft', 'wordcraft',
                                 'deckcraft', 'chatgpt-bin', 'salvador-de-mundos-apx'],
-        'services': list(SERVICES) + ['transfer', 'passkeys', 'media', 'localsend', 'dns'],
+        'services': list(SERVICES) + ['transfer', 'passkeys', 'media', 'localsend', 'dns', 'native-source'],
         'native_windows': True,
         'native_implementation': 'portable-v4-source-implemented-not-installation-tested',
         'native_preview': 'identity-pinned-portable-v4',
+        'native_media_gui': 'iso-editions-driver-folder-zip-tar',
         'firmware_gpu_switch': False,
         'external_model_store': False,
         'validation': 'portable core previously VM-verified; native v4 source-only, no new installation test',
@@ -310,7 +312,8 @@ WantedBy=multi-user.target
     base.write(Path("/etc/systemd/system/apx-portable-graphical.service"), f'''[Unit]
 Description=APX generic graphical Hub and workload supervisor
 Requires={dependencies} apx-lab-executor.service
-After={dependencies} apx-lab-executor.service
+Wants=apx-native-source-v4.service
+After={dependencies} apx-lab-executor.service apx-native-source-v4.service
 Conflicts=getty@tty2.service
 RequiresMountsFor=/var/lib/apx
 
@@ -329,7 +332,7 @@ WantedBy=multi-user.target
     # conflict with the graphical supervisor shortly after chvt activates it.
     base.run("systemctl", "mask", "getty@tty2.service", "autovt@tty2.service")
     base.run("systemctl", "enable", "--now", *("apx-portable-" + s + ".service" for s in SERVICES))
-    base.run('systemctl', 'enable', '--now', 'bluetooth.service', 'apx-portable-transfer.service', 'apx-portable-passkeys.service', 'apx-portable-media.service', 'apx-portable-localsend.service')
+    base.run('systemctl', 'enable', '--now', 'bluetooth.service', 'apx-portable-transfer.service', 'apx-portable-passkeys.service', 'apx-portable-media.service', 'apx-portable-localsend.service', 'apx-native-source-v4.service')
     base.run("systemctl", "enable", "apx-portable-graphical.service")
     checkpoint("installed-awaiting-graphical-acceptance")
     print("APX graphical candidate installed. Start with: systemctl start apx-portable-graphical.service", flush=True)

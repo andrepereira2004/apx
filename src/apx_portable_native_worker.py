@@ -164,7 +164,10 @@ def queue(job):
 
 
 def prepare(preview):
-    plan=validate_plan(preview['plan']);identity=plan['identity'];disk,table=disk_for(identity)
+    plan=validate_plan(preview['plan'])
+    if preview.get('source_sha256')!=digest(trusted(STATE/'source.json')):
+        raise ValueError('A ISO, a edição ou os drivers mudaram. Verifica novamente o espaço no Hub.')
+    identity=plan['identity'];disk,table=disk_for(identity)
     if not exact_layout(table,plan['before']):raise ValueError('storage changed since preview')
     with mounted(recovery_node(identity,table),readonly=True,fstype='ext4') as recovery:
         check_recovery(recovery,compare_host=True)

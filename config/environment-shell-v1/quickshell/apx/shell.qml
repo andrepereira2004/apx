@@ -6,6 +6,7 @@ import QtCore
 import QtQuick.Window
 import QtQuick.Effects
 import QtQuick.Controls
+import QtQuick.Dialogs as Dialogs
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -338,6 +339,164 @@ ShellRoot {
     readonly property string activeEnvironmentIcon: isHub ? "graph-star" : environmentIcon(environmentIdentity)
     property string environmentSystemKind: "arch"
     property int environmentNativeWindowsSizeGib: 120
+    readonly property string nativeMediaClient: "/run/apx/native-source-client-v4.py"
+    property bool nativeMediaGui: false
+    property bool nativeMediaLoaded: false
+    property var nativeMediaState: ({})
+    property string nativeMediaIsoPath: ""
+    property string nativeMediaIsoSHA: ""
+    property bool nativeMediaIsoPending: false
+    property bool nativeMediaDriverPending: false
+    property bool nativeMediaUseDrivers: false
+    property int nativeMediaEditionRow: -1
+    property bool nativeMediaDirty: false
+    property string nativeMediaError: ""
+    property bool nativeMediaCancelRequested: false
+    property string nativeMediaAction: ""
+    property string nativeMediaUploadKind: ""
+    readonly property bool nativeMediaBusy: nativeMediaProcess.running || !!(nativeMediaState.activity && nativeMediaState.activity.busy)
+    readonly property bool nativeMediaCanSelect: !!nativeMediaState.iso && nativeMediaEditionRow >= 0
+        && nativeMediaEditionRow < nativeMediaState.iso.editions.length && !nativeMediaIsoPending
+        && (!nativeMediaUseDrivers || (!!nativeMediaState.drivers && !nativeMediaDriverPending)) && !nativeMediaBusy
+    readonly property bool nativeMediaReady: nativeMediaState.source_ready === true && !nativeMediaDirty
+        && !nativeMediaIsoPending && (!nativeMediaUseDrivers || !nativeMediaDriverPending) && !nativeMediaBusy
+    onNativeMediaIsoSHAChanged: { nativeMediaDirty = true; nativeCreationPreview = ({}) }
+    onNativeMediaUseDriversChanged: { nativeMediaDirty = true; nativeCreationPreview = ({}) }
+    onNativeMediaEditionRowChanged: { nativeMediaDirty = true; nativeCreationPreview = ({}) }
+    onEnvironmentSystemKindChanged: if (environmentSystemKind === "windows-native" && nativeMediaGui) refreshNativeMedia()
+
+    function refreshNativeMedia() {
+        if (!nativeMediaGui || !isHub || nativeMediaStatusProcess.running) return
+        nativeMediaStatusProcess.running = true
+    }
+    function applyNativeMediaState(value, selection) {
+        if (nativeMediaCancelRequested && !(value.activity && value.activity.busy)) {
+            nativeMediaCancelRequested = false; selection = true
+        }
+        nativeMediaState = value
+        if (selection) {
+            var choices = value.iso ? value.iso.editions : []
+            var row = choices.findIndex(function(item) { return item.index === value.image_index })
+            nativeMediaEditionRow = row >= 0 ? row : (choices.length ? 0 : -1)
+            nativeMediaUseDrivers = !!value.selected_driver_token
+            nativeMediaDirty = value.source_ready !== true
+            nativeMediaLoaded = true
+        }
+    }
+    function cancelNativeMediaImport() {
+        nativeMediaCancelRequested = true
+        if (nativeMediaProcess.running) nativeMediaProcess.running = false
+        nativeMediaIsoPath = ""; nativeMediaIsoSHA = ""
+        nativeMediaIsoPending = false; nativeMediaDriverPending = false
+        nativeMediaDirty = true; nativeMediaLoaded = false; nativeCreationPreview = ({})
+        refreshNativeMedia()
+    }
+    function suggestedNativeWindowName() {
+        var name = "windows", number = 1
+        while (environmentCatalog.some(function(item) { return item.name === name })) name = "windows-" + (++number)
+        return name
+    }
+    function selectNativeIso() {
+        if (nativeMediaBusy) return
+        nativeIsoDialog.open()
+    }
+    function verifyNativeIso() {
+        if (nativeMediaBusy || !nativeMediaIsoPath.length || !/^[a-fA-F0-9]{64}$/.test(nativeMediaIsoSHA.trim())) return
+        nativeMediaError = ""
+        nativeMediaDirty = true; nativeMediaIsoPending = true; nativeCreationPreview = ({})
+        nativeMediaAction = "upload"; nativeMediaUploadKind = "iso"
+        nativeMediaProcess.command = ["/usr/bin/python", nativeMediaClient, "upload", "--kind", "iso",
+            "--path", nativeMediaIsoPath, "--sha256", nativeMediaIsoSHA.trim().toLowerCase()]
+        nativeMediaProcess.running = true
+    }
+    function uploadNativeDrivers(path) {
+        if (nativeMediaBusy) return
+        nativeMediaError = ""; nativeMediaDirty = true; nativeMediaDriverPending = true
+        nativeMediaUseDrivers = true; nativeCreationPreview = ({})
+        nativeMediaAction = "upload"; nativeMediaUploadKind = "drivers"
+        nativeMediaProcess.command = ["/usr/bin/python", nativeMediaClient, "upload", "--kind", "drivers", "--path", String(path)]
+        nativeMediaProcess.running = true
+    }
+    function configureNativeMedia() {
+        if (!nativeMediaCanSelect) return
+        nativeMediaError = ""; nativeMediaAction = "configure"
+        nativeMediaProcess.command = ["/usr/bin/python", nativeMediaClient, "configure",
+            "--iso-token", nativeMediaState.iso.token,
+            "--image-index", String(nativeMediaState.iso.editions[nativeMediaEditionRow].index),
+            "--driver-token", nativeMediaUseDrivers ? nativeMediaState.drivers.token : ""]
+        nativeMediaProcess.running = true
+    }
+    Process {
+        id: nativeMediaCapabilityProcess
+        command: ["/usr/bin/python", "-c", "from pathlib import Path; print(int(Path('/run/apx/native-source-client-v4.py').is_file()))"]
+        running: true
+        stdout: StdioCollector { onStreamFinished: { root.nativeMediaGui = text.trim() === "1"; root.refreshNativeMedia() } }
+    }
+    Process {
+        id: nativeMediaStatusProcess
+        command: ["/usr/bin/python", root.nativeMediaClient, "status"]
+        stdout: StdioCollector { onStreamFinished: {
+            try { root.applyNativeMediaState(JSON.parse(text), !root.nativeMediaLoaded) }
+            catch (error) { root.nativeMediaError = "Não foi possível ler os ficheiros de instalação." }
+        } }
+        stderr: StdioCollector { onStreamFinished: { if (text.trim()) root.nativeMediaError = "Não foi possível ligar à preparação Windows. Tenta novamente." } }
+    }
+    Process {
+        id: nativeMediaProcess
+        stdout: StdioCollector { onStreamFinished: {
+            try {
+                var value = JSON.parse(text)
+                if (root.nativeMediaAction === "configure") {
+                    root.applyNativeMediaState(value, true)
+                    root.nativeCreationPreview = ({})
+                    root.showEnvironmentCreatePage("")
+                } else {
+                    root.applyNativeMediaState(value, false)
+                    if (root.nativeMediaUploadKind === "iso") {
+                        root.nativeMediaIsoPending = false
+                        root.nativeMediaEditionRow = value.iso && value.iso.editions.length ? 0 : -1
+                    } else root.nativeMediaDriverPending = false
+                    root.nativeMediaDirty = true
+                }
+            } catch (error) { if (text.trim()) root.nativeMediaError = "Não foi possível concluir a escolha dos ficheiros." }
+        } }
+        stderr: StdioCollector { onStreamFinished: { if (text.trim()) root.nativeMediaError = text.trim() } }
+    }
+    Timer {
+        interval: 1500; repeat: true
+        running: root.nativeMediaGui && root.isHub && root.environmentCreateOpen && root.environmentSystemKind === "windows-native"
+        onTriggered: root.refreshNativeMedia()
+    }
+    Dialogs.FileDialog {
+        id: nativeIsoDialog
+        title: "Escolher ISO oficial do Windows"
+        parentWindow: root.environmentButton ? root.environmentButton.Window.window : null
+        currentFolder: StandardPaths.standardLocations(StandardPaths.DownloadLocation)[0]
+        nameFilters: ["ISO Windows (*.iso *.ISO)"]
+        fileMode: Dialogs.FileDialog.OpenFile
+        onAccepted: {
+            root.nativeMediaIsoPath = String(selectedFile); root.nativeMediaIsoSHA = ""
+            root.nativeMediaIsoPending = true; root.nativeMediaDirty = true; root.nativeMediaError = ""
+            root.nativeCreationPreview = ({})
+        }
+    }
+    Dialogs.FileDialog {
+        id: nativeDriverDialog
+        title: "Escolher pacote de drivers"
+        parentWindow: root.environmentButton ? root.environmentButton.Window.window : null
+        currentFolder: StandardPaths.standardLocations(StandardPaths.DownloadLocation)[0]
+        nameFilters: ["Drivers (*.zip *.tar *.tar.gz *.tgz *.tar.xz *.tar.bz2)"]
+        fileMode: Dialogs.FileDialog.OpenFile
+        onAccepted: root.uploadNativeDrivers(String(selectedFile))
+    }
+    Dialogs.FolderDialog {
+        id: nativeDriverFolderDialog
+        title: "Escolher pasta de drivers extraídos"
+        parentWindow: root.environmentButton ? root.environmentButton.Window.window : null
+        currentFolder: StandardPaths.standardLocations(StandardPaths.DownloadLocation)[0]
+        onAccepted: root.uploadNativeDrivers(String(selectedFolder))
+    }
+
     property var nativeCreationPreview: ({})
     property string nativeV3Confirmation: ""
     onEnvironmentDraftNameChanged: nativeCreationPreview = ({})
@@ -381,6 +540,7 @@ ShellRoot {
     }
     readonly property int environmentCreateIconFocus: environmentCreateModelMenuFocus + 1
     readonly property int environmentCreateIconChoiceBase: environmentCreateIconFocus + 1
+    readonly property int environmentCreateNativeMediaFocus: environmentCreateIconChoiceBase
     property int environmentTemplateIndex: 0
     property string environmentSuggestedName: ""
     property string environmentSuggestedDescription: ""
@@ -467,7 +627,7 @@ ShellRoot {
     readonly property string environmentClient: "/run/apx/environment-switch-client-v1.py"
     readonly property string environmentLabel: isHub ? "Hub" : String(environmentIdentity.display_name || environmentIdentity.name || "Environment")
     readonly property int environmentPopupHeight: !isHub ? 214
-        : (environmentCreateOpen ? (environmentSystemKind === "arch" ? (environmentCreatePage === "features" ? 650 : 580) : (nativeCreationPreview.target ? 620 : 540)) + (environmentManagementBusy ? 42 : 0)
+        : (environmentCreateOpen ? (environmentSystemKind === "arch" ? (environmentCreatePage === "features" ? 650 : 580) : (environmentCreatePage === "windows-media" ? 690 : (nativeCreationPreview.target ? 690 : 620))) + (environmentManagementBusy ? 42 : 0)
            : (environmentEditOpen ? (environmentEditingIcon ? 580 : 430)
            : 200 + Math.max(1, environmentCatalog.length) * 51
              + (environmentDeleteConfirm ? 88 : 0) + (environmentManagementBusy ? 42 : 0)
@@ -2790,6 +2950,7 @@ ShellRoot {
     }
 
     function cancelEnvironmentCreate() {
+        if (nativeMediaProcess.running) cancelNativeMediaImport()
         environmentCreateOpen = false
         environmentDraftName = ""
         environmentDraftDescription = ""
@@ -2919,7 +3080,7 @@ ShellRoot {
                 root.environmentEditingIcon = false
                 root.environmentEditFocusIndex = 3
             }
-            root.environmentCreateFocusIndex = root.environmentCreatePage ? 0 : (previous === "models" ? root.environmentCreateModelMenuFocus : previous === "icons" ? root.environmentCreateIconFocus : 5)
+            root.environmentCreateFocusIndex = root.environmentCreatePage ? 0 : (previous === "models" ? root.environmentCreateModelMenuFocus : previous === "icons" ? root.environmentCreateIconFocus : previous === "windows-media" ? root.environmentCreateNativeMediaFocus : 5)
             menuFlick.contentY = 0
             root.environmentCreatePageOffset = root.environmentCreatePageDirection * 10
         } }
@@ -2930,6 +3091,7 @@ ShellRoot {
     }
 
     function environmentCreateVisibleFocusIndices() {
+        if (environmentCreatePage === "windows-media") return [0, 1].concat(nativeMediaIsoPath.length ? [2, 3] : []).concat(nativeMediaState.iso ? [4] : []).concat([5, 6, 7, 8]).concat(nativeMediaBusy ? [9] : [])
         if (environmentCreatePage === "icons") {
             return [0, 1, 2, 3].concat(environmentMatchingIcons.slice(environmentIconPage * 60, (environmentIconPage + 1) * 60).map(function(_icon, index) {
                 return environmentCreateIconChoiceBase + index
@@ -2951,7 +3113,7 @@ ShellRoot {
             return features
         }
         var indices = [0, 1, 2, 3, 4]
-        if (environmentSystemKind === "windows-native") indices.push(6, 7, 8)
+        if (environmentSystemKind === "windows-native") { if (nativeMediaGui) indices.push(environmentCreateNativeMediaFocus); indices.push(6, 7, 8) }
         else indices.push(environmentCreateModelMenuFocus, environmentCreateIconFocus, 5)
         indices.push(environmentCreateSubmitFocusIndex)
         return indices
@@ -2968,6 +3130,7 @@ ShellRoot {
     }
 
     function moveEnvironmentCreateHorizontal(direction) {
+        if (environmentCreatePage === "windows-media") { moveEnvironmentCreateFocus(direction); return }
         var focusIndex = environmentCreateFocusIndex
         if (focusIndex < 0) {
             environmentCreateFocusIndex = direction > 0 ? 3 : 4
@@ -2999,6 +3162,21 @@ ShellRoot {
             else cancelEnvironmentCreate()
             return
         }
+        if (environmentCreatePage === "windows-media") {
+            if (focusIndex === 1) selectNativeIso()
+            else if (focusIndex === 2) nativeMediaHashInput.forceActiveFocus()
+            else if (focusIndex === 3) verifyNativeIso()
+            else if (focusIndex === 4) { nativeMediaEditionCombo.forceActiveFocus(); nativeMediaEditionCombo.popup.open() }
+            else if (focusIndex === 5 && !nativeMediaBusy) nativeMediaUseDrivers = !nativeMediaUseDrivers
+            else if (focusIndex === 6 && !nativeMediaBusy) nativeDriverFolderDialog.open()
+            else if (focusIndex === 7 && !nativeMediaBusy) nativeDriverDialog.open()
+            else if (focusIndex === 8) configureNativeMedia()
+            else if (focusIndex === 9 && nativeMediaProcess.running) cancelNativeMediaImport()
+            return
+        }
+        if (environmentSystemKind === "windows-native" && focusIndex === environmentCreateNativeMediaFocus) {
+            refreshNativeMedia(); showEnvironmentCreatePage("windows-media"); return
+        }
         if (environmentCreatePage === "icons") {
             if (focusIndex === 1) environmentIconSearchInput.forceActiveFocus()
             else if (focusIndex === 2) environmentIconPage = Math.max(0, environmentIconPage - 1)
@@ -3012,7 +3190,7 @@ ShellRoot {
         if (focusIndex === 2) { environmentDescriptionInput.forceActiveFocus(); return }
         if (focusIndex >= 3 && focusIndex <= 4) {
             environmentSystemKind = ["arch", "windows-native"][focusIndex - 3]
-            if (environmentSystemKind === "windows-native" && (!environmentDraftName.length || environmentDraftName === "windows")) environmentDraftName = "windows-2"
+            if (environmentSystemKind === "windows-native" && (!environmentDraftName.length || environmentDraftName === "windows")) environmentDraftName = suggestedNativeWindowName()
             environmentFeatureDrawer = ""
             return
         }
@@ -3202,6 +3380,7 @@ ShellRoot {
             return
         }
         if (environmentSystemKind === "windows-native") {
+            if (nativeMediaGui && !nativeMediaReady) { refreshNativeMedia(); showEnvironmentCreatePage("windows-media"); return }
             if (nativeCreationPreviewProcess.running) return
             if (nativeCreationPreview.can_create === true && nativeCreationPreview.target === name
                     && nativeCreationPreview.description === visibleDescription.trim()
@@ -6748,7 +6927,7 @@ ShellRoot {
                 MenuHeader {
                     id: scrollingMenuHeader
                     visible: root.popupKind !== "calendar" && !popupBackground.splitControls
-                    title: root.popupKind === "media" ? "Reprodução" : root.popupKind === "battery" ? (root.batteryDisplayedDetailsOpen ? "Detalhes e gráficos" : "Bateria e Energia") : (root.popupKind === "controls" ? (root.renderedControls.controlsActivityKind === "notifications" ? "Notificações" : root.renderedControls.shortcutsOpen ? "Lista de Atalhos" : (root.renderedControls.controlsMoreOpen ? (root.renderedControls.controlsAppearanceOpen ? "Personalização" : (root.renderedControls.controlsActivityKind === "trackpad" ? "Trackpad" : (root.renderedControls.controlsActivityKind === "mouse" ? "Rato" : "Mais opções"))) : "Central de Controlo")) : (root.popupKind === "environments" ? (root.environmentEditingIcon ? "Escolher ícone" : root.environmentCreateOpen ? (root.environmentCreatePage === "models" ? "Modelos predefinidos" : root.environmentCreatePage === "icons" ? "Escolher ícone" : root.environmentCreatePage === "features" ? "Personalizar funcionalidades" : "Criar environment") : "Environments") : "[ " + root.popupKind.toUpperCase() + " Control ]"))
+                    title: root.popupKind === "media" ? "Reprodução" : root.popupKind === "battery" ? (root.batteryDisplayedDetailsOpen ? "Detalhes e gráficos" : "Bateria e Energia") : (root.popupKind === "controls" ? (root.renderedControls.controlsActivityKind === "notifications" ? "Notificações" : root.renderedControls.shortcutsOpen ? "Lista de Atalhos" : (root.renderedControls.controlsMoreOpen ? (root.renderedControls.controlsAppearanceOpen ? "Personalização" : (root.renderedControls.controlsActivityKind === "trackpad" ? "Trackpad" : (root.renderedControls.controlsActivityKind === "mouse" ? "Rato" : "Mais opções"))) : "Central de Controlo")) : (root.popupKind === "environments" ? (root.environmentEditingIcon ? "Escolher ícone" : root.environmentCreateOpen ? (root.environmentCreatePage === "models" ? "Modelos predefinidos" : root.environmentCreatePage === "icons" ? "Escolher ícone" : root.environmentCreatePage === "features" ? "Personalizar funcionalidades" : root.environmentCreatePage === "windows-media" ? "ISO, edição e drivers" : "Criar environment") : "Environments") : "[ " + root.popupKind.toUpperCase() + " Control ]"))
                 }
 
                 Column {
@@ -7166,7 +7345,7 @@ ShellRoot {
                                 objectName: "createWindowsChoice"
                                 title: "Windows"; iconName: "monitor"
                                 selected: root.environmentSystemKind === "windows-native"; keyboardFocused: root.environmentCreateFocusIndex === 4
-                                onActivated: { root.environmentCreateFocusIndex = 4; root.environmentSystemKind = "windows-native"; if (!root.environmentDraftName.length || root.environmentDraftName === "windows") root.environmentDraftName = "windows-2" }
+                                onActivated: { root.environmentCreateFocusIndex = 4; root.environmentSystemKind = "windows-native"; if (!root.environmentDraftName.length || root.environmentDraftName === "windows") root.environmentDraftName = root.suggestedNativeWindowName() }
                             }
                         }
                         MenuButton {
@@ -7178,6 +7357,15 @@ ShellRoot {
                             keyboardFocused: root.environmentCreateFocusIndex === root.environmentCreateModelMenuFocus
                             onActivated: root.showEnvironmentCreatePage("models")
                             LucideIcon { anchors.right: parent.right; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter; width: Appearance.menuGlyphSize; height: width; name: "chevron-right"; tint: root.textDim }
+                        }
+                        MenuButton {
+                            objectName: "windowsMediaSetup"
+                            visible: root.environmentSystemKind === "windows-native" && root.nativeMediaGui
+                            width: parent.width; height: visible ? Appearance.menuActionHeight : 0
+                            alignedIcon: true; iconName: "hard-drive"
+                            label: root.nativeMediaReady ? "ISO, edição e drivers · Prontos" : "Escolher ISO, edição e drivers"
+                            keyboardFocused: root.environmentCreateFocusIndex === root.environmentCreateNativeMediaFocus
+                            onActivated: { root.refreshNativeMedia(); root.showEnvironmentCreatePage("windows-media") }
                         }
                         Text { renderType: Text.QtRendering; visible: root.environmentSystemKind === "windows-native"; text: "Espaço para o Windows"; color: root.textDim; font.family: Appearance.fontFamily; font.pixelSize: root.menuMetaSize }
                         Row {
@@ -7216,7 +7404,7 @@ ShellRoot {
                             width: parent.width; wrapMode: Text.WordWrap; color: root.textDim
                             font.family: Appearance.fontFamily; font.pixelSize: root.menuMetaSize
                             visible: root.environmentSystemKind === "windows-native"
-                            text: "O Windows atual é preservado. Verifica o espaço antes de continuar."
+                            text: root.nativeMediaGui ? "Os outros Environments são preservados. A instalação só começa após a confirmação de reinício." : "O Windows atual é preservado. Verifica o espaço antes de continuar."
                         }
                         Text { renderType: Text.QtRendering;
                             visible: root.environmentSystemKind === "windows-native" && !!root.nativeCreationPreview.target
@@ -7224,7 +7412,7 @@ ShellRoot {
                             text: root.nativeCreationPreview.portable_native === true ? ("Windows novo: " + root.nativeCreationPreview.size_gib + " GiB · APX: " + root.nativeCreationPreview.apx_gib + " GiB\n" + root.nativeCreationPreview.message) : root.nativeCreationPreview.target ? ("Windows atual: " + root.nativeCreationPreview.existing_windows_gib + " GiB · Novo: " + root.nativeCreationPreview.size_gib + " GiB · APX: " + root.nativeCreationPreview.apx_gib + " GiB\n" + root.nativeCreationPreview.message) : ""
                             color: root.textMain; font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize; wrapMode: Text.WordWrap
                         }
-                        MenuButton { objectName: "createSubmit"; width: parent.width; height: Appearance.menuActionHeight; radius: Appearance.menuActionRadius; alignedIcon: true; iconName: "check"; label: root.environmentSystemKind === "windows-native" ? (nativeCreationPreviewProcess.running ? "A verificar…" : (root.nativeCreationPreview.can_create === true ? "Preparar Windows" : "Verificar espaço")) : (root.environmentManagementBusy ? "A criar…" : "Criar environment"); accent: true; keyboardFocused: root.environmentCreateFocusIndex === root.environmentCreateSubmitFocusIndex; enabled: !root.environmentManagementBusy && !nativeCreationPreviewProcess.running && root.environmentDraftName.trim().length > 0; onActivated: { root.environmentCreateFocusIndex = root.environmentCreateSubmitFocusIndex; root.createEnvironment(environmentNameInput.text, environmentDescriptionInput.text) } }
+                        MenuButton { objectName: "createSubmit"; width: parent.width; height: Appearance.menuActionHeight; radius: Appearance.menuActionRadius; alignedIcon: true; iconName: "check"; label: root.environmentSystemKind === "windows-native" ? (root.nativeMediaGui && !root.nativeMediaReady ? "Escolher ficheiros Windows" : nativeCreationPreviewProcess.running ? "A verificar…" : (root.nativeCreationPreview.can_create === true ? "Preparar Windows" : "Verificar espaço")) : (root.environmentManagementBusy ? "A criar…" : "Criar environment"); accent: true; keyboardFocused: root.environmentCreateFocusIndex === root.environmentCreateSubmitFocusIndex; enabled: !root.environmentManagementBusy && !nativeCreationPreviewProcess.running && root.environmentDraftName.trim().length > 0; onActivated: { root.environmentCreateFocusIndex = root.environmentCreateSubmitFocusIndex; root.createEnvironment(environmentNameInput.text, environmentDescriptionInput.text) } }
                     }
 
                     Column {
@@ -7238,6 +7426,129 @@ ShellRoot {
                             alignedIcon: true; iconName: "chevron-left"; label: root.environmentEditingIcon ? "Voltar à edição" : "Voltar à criação"
                             keyboardFocused: root.environmentCreateFocusIndex === 0
                             onActivated: root.showEnvironmentCreatePage("")
+                        }
+                        Column {
+                            objectName: "windowsMediaPage"
+                            visible: root.environmentCreatePage === "windows-media"
+                            width: parent.width; spacing: 8
+                            Text {
+                                width: parent.width; wrapMode: Text.WordWrap; color: root.textDim
+                                font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                                text: "Escolhe os ficheiros no Hub ou numa pen USB. Esta etapa verifica e guarda os ficheiros; não instala Windows nem reinicia."
+                            }
+                            MenuButton {
+                                objectName: "windowsIsoPicker"; width: parent.width; height: Appearance.menuActionHeight
+                                label: "Escolher ISO oficial Windows"; alignedIcon: true; iconName: "hard-drive"
+                                enabled: !root.nativeMediaBusy; keyboardFocused: root.environmentCreateFocusIndex === 1
+                                onActivated: root.selectNativeIso()
+                            }
+                            Text {
+                                width: parent.width; elide: Text.ElideMiddle; textFormat: Text.PlainText
+                                color: root.textMain; font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                                text: root.nativeMediaIsoPath.length ? decodeURIComponent(root.nativeMediaIsoPath.split("/").pop())
+                                    : (root.nativeMediaState.iso ? "ISO verificada: " + root.nativeMediaState.iso.name : "Nenhuma ISO escolhida")
+                            }
+                            TextField {
+                                id: nativeMediaHashInput; objectName: "windowsIsoChecksum"
+                                visible: root.nativeMediaIsoPath.length > 0
+                                width: parent.width; height: Appearance.menuActionHeight
+                                placeholderText: "Colar SHA-256 oficial da ISO"; maximumLength: 64
+                                text: root.nativeMediaIsoSHA
+                                onTextEdited: { root.nativeMediaIsoSHA = text; root.nativeMediaIsoPending = true }
+                                enabled: !root.nativeMediaBusy
+                                color: root.textMain; placeholderTextColor: root.textDim
+                                font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                                background: Rectangle { color: root.controlButtonSurface; radius: Appearance.menuActionRadius; border.width: nativeMediaHashInput.activeFocus ? 1 : 0; border.color: root.cyan }
+                                onActiveFocusChanged: if (activeFocus) root.environmentCreateFocusIndex = 2
+                                onAccepted: root.verifyNativeIso()
+                                Keys.onTabPressed: root.moveEnvironmentCreateFocus(1)
+                                Keys.onBacktabPressed: root.moveEnvironmentCreateFocus(-1)
+                                Accessible.name: "SHA-256 oficial da ISO Windows"
+                            }
+                            Text {
+                                visible: root.nativeMediaIsoPath.length > 0
+                                width: parent.width; wrapMode: Text.WordWrap; color: root.textDim
+                                font.family: Appearance.fontFamily; font.pixelSize: root.menuMetaSize
+                                text: "Copia o código de verificação apresentado pela Microsoft para essa ISO."
+                            }
+                            MenuButton {
+                                objectName: "windowsVerifyIso"; visible: root.nativeMediaIsoPath.length > 0
+                                width: parent.width; height: visible ? Appearance.menuActionHeight : 0
+                                label: "Verificar ISO e procurar edições"
+                                enabled: !root.nativeMediaBusy && /^[a-fA-F0-9]{64}$/.test(root.nativeMediaIsoSHA.trim())
+                                keyboardFocused: root.environmentCreateFocusIndex === 3
+                                onActivated: root.verifyNativeIso()
+                            }
+                            ComboBox {
+                                id: nativeMediaEditionCombo; objectName: "windowsEditionChoice"
+                                visible: !!root.nativeMediaState.iso
+                                width: parent.width; height: Appearance.menuActionHeight
+                                model: root.nativeMediaState.iso ? root.nativeMediaState.iso.editions : []
+                                textRole: "name"; currentIndex: root.nativeMediaEditionRow
+                                enabled: !root.nativeMediaBusy && !root.nativeMediaIsoPending
+                                onActivated: index => { root.nativeMediaEditionRow = index }
+                                onActiveFocusChanged: if (activeFocus) root.environmentCreateFocusIndex = 4
+                                Keys.onTabPressed: root.moveEnvironmentCreateFocus(1)
+                                Keys.onBacktabPressed: root.moveEnvironmentCreateFocus(-1)
+                                Accessible.name: "Edição Windows a instalar"
+                            }
+                            CheckBox {
+                                objectName: "windowsUseDrivers"; width: parent.width
+                                text: "Adicionar drivers deste PC (opcional)"; checked: root.nativeMediaUseDrivers
+                                enabled: !root.nativeMediaBusy
+                                onToggled: root.nativeMediaUseDrivers = checked
+                                onActiveFocusChanged: if (activeFocus) root.environmentCreateFocusIndex = 5
+                                Keys.onTabPressed: root.moveEnvironmentCreateFocus(1)
+                                Keys.onBacktabPressed: root.moveEnvironmentCreateFocus(-1)
+                            }
+                            Row {
+                                width: parent.width; spacing: 8
+                                MenuButton {
+                                    objectName: "windowsDriverFolderPicker"
+                                    width: (parent.width - 8) / 2; height: Appearance.menuActionHeight
+                                    label: "Escolher pasta"; enabled: !root.nativeMediaBusy
+                                    keyboardFocused: root.environmentCreateFocusIndex === 6
+                                    onActivated: nativeDriverFolderDialog.open()
+                                }
+                                MenuButton {
+                                    objectName: "windowsDriverArchivePicker"
+                                    width: (parent.width - 8) / 2; height: Appearance.menuActionHeight
+                                    label: "Escolher ZIP ou TAR"; enabled: !root.nativeMediaBusy
+                                    keyboardFocused: root.environmentCreateFocusIndex === 7
+                                    onActivated: nativeDriverDialog.open()
+                                }
+                            }
+                            Text {
+                                width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
+                                color: root.textDim; font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                                text: root.nativeMediaUseDrivers
+                                    ? (root.nativeMediaState.drivers && !root.nativeMediaDriverPending ? "Drivers: " + root.nativeMediaState.drivers.name : "Escolhe drivers extraídos com ficheiros INF, SYS e CAT. Instaladores EXE não são usados aqui.")
+                                    : "Podes continuar sem drivers adicionais."
+                            }
+                            Text {
+                                width: parent.width; wrapMode: Text.WordWrap; textFormat: Text.PlainText
+                                color: root.textMain; font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                                text: root.nativeMediaCancelRequested && root.nativeMediaBusy ? "A cancelar a verificação…" : root.nativeMediaBusy ? (root.nativeMediaState.activity && root.nativeMediaState.activity.busy
+                                    ? root.nativeMediaState.activity.message + " · " + root.nativeMediaState.activity.percent + "%" : "A preparar os ficheiros…")
+                                    : (root.nativeMediaState.activity ? root.nativeMediaState.activity.message : "")
+                            }
+                            Text {
+                                visible: root.nativeMediaError.length > 0; width: parent.width; wrapMode: Text.WordWrap
+                                textFormat: Text.PlainText; text: root.nativeMediaError; color: "#d99191"
+                                font.family: Appearance.fontFamily; font.pixelSize: root.menuSmallSize
+                            }
+                            MenuButton {
+                                objectName: "windowsMediaApply"; width: parent.width; height: Appearance.menuActionHeight
+                                label: "Usar esta seleção"; accent: true; enabled: root.nativeMediaCanSelect
+                                keyboardFocused: root.environmentCreateFocusIndex === 8
+                                onActivated: root.configureNativeMedia()
+                            }
+                            MenuButton {
+                                objectName: "windowsMediaCancel"; visible: nativeMediaProcess.running
+                                width: parent.width; height: visible ? Appearance.menuActionHeight : 0
+                                label: "Cancelar importação"; keyboardFocused: root.environmentCreateFocusIndex === 9
+                                onActivated: root.cancelNativeMediaImport()
+                            }
                         }
                         Column {
                             visible: root.environmentCreatePage === "icons"

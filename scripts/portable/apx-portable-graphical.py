@@ -236,6 +236,12 @@ class Session:
             target = filename.removeprefix("apx-")
             command.append(f"--bind-ro=/usr/lib/apx/{filename}:/run/apx/{target}")
         if self.name == "hub":
+            endpoint=RUN / "native-source-v4"
+            endpoint.mkdir(mode=0o755,exist_ok=True)
+            # A directory bind sees replacement sockets after service restart;
+            # media import availability must never block the graphical Hub.
+            command.append(f"--bind-ro={endpoint}:{endpoint}")
+            command.append("--bind-ro=/usr/lib/apx/apx-native-source-client-v4.py:/run/apx/native-source-client-v4.py")
             command.append("--bind-ro=/run/apx/executor.sock:/run/apx/executor.sock")
             run("/usr/lib/apx/apx-environment-network-v1.py", "apply", "--environment", "hub")
         proof = RUN / "authenticated-handoff-v1"

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "profile": "apx-native-media-gui-source-review-v4",
+  "source_parent": "f0e9c5e8180981b3f083882c8842e4840abdeb12",
+  "installer_sources": 797,
+  "python_sources_parsed": 36,
+  "portable_source_tests_passed": 82,
+  "new_media_contracts_passed": 11,
+  "qml_syntax_passed": true,
+  "new_qml_lint_diagnostics": 0,
+  "gui_launched": false,
+  "windows_or_vm_launched": false,
+  "host_deployed": false,
+  "source_manifest_sha256": "7d8074846a442ac4def260db94406ac43ce0b4f540f06ac6792ca9d30ba522f6"
+}

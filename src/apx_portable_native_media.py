@@ -39,9 +39,15 @@ def source_check(value):
 
 
 def c_wide(value):
-    # All wide strings in the header are generated paths/UUIDs, not UI input.
-    if any(ord(c)<32 or ord(c)>126 or c in '"' for c in value):raise ValueError('unsafe generated C string')
-    return 'L"'+value.replace('\\','\\\\')+'"'
+    if (value and not value.isprintable()) or any(0xd800<=ord(c)<=0xdfff for c in value):raise ValueError('unsafe generated C string')
+    output=[]
+    for c in value:
+        if c=='\\':output.append('\\\\')
+        elif c=='"':output.append('\\"')
+        elif ord(c)<128:output.append(c)
+        elif ord(c)<=0xffff:output.append('\\u%04x'%ord(c))
+        else:output.append('\\U%08x'%ord(c))
+    return 'L"'+''.join(output)+'"'
 
 
 def header(plan,disk_bytes,index,files):
@@ -121,7 +127,7 @@ def build(plan,source,directory,disk_bytes):
     plan=validate_plan(plan);source=source_check(source);directory=Path(directory)
     directory.mkdir(mode=0o700,parents=True,exist_ok=False)
     output=directory/'media';output.mkdir();(output/'APX').mkdir()
-    with mounted(source['iso'],readonly=True,options=['loop']) as iso:
+    with mounted(source['iso'],readonly=True,fstype='udf',options=['loop']) as iso:
         image=iso/'sources/install.wim'
         if not image.is_file():image=iso/'sources/install.esd'
         if not image.is_file():raise ValueError('ISO has no install.wim/install.esd')

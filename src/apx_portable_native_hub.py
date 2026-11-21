@@ -39,20 +39,22 @@ def check_available(*,layout=True):
 def persist_preview(plan,description):
     validate_plan(plan);check_available()
     if (STATE/'pending.json').exists():raise ValueError('finish the current Windows transaction first')
+    if (STATE/'source-activity.json').exists() and trusted(STATE/'source-activity.json').get('busy'):
+        raise ValueError('Aguarda a verificação da ISO ou dos drivers.')
     # Keep the socket preview bounded. Full ISO hashing is repeated by the
     # background preparation worker before any offline work, never in this UI
     # request (the console already verified the imported source).
     from apx_portable_native_io import regular
     source=trusted(STATE/'source.json')
     if source.get('profile')!='apx-portable-native-source-v4' or not re.fullmatch('[a-f0-9]{64}',source.get('sha256','')):
-        raise ValueError('Regista uma ISO oficial Windows na consola do Host antes de preparar o Windows.')
+        raise ValueError('Escolhe e verifica a ISO na secção de ficheiros Windows do menu de Environments.')
     regular(source['iso'],minimum=1024**3)
     directory=STATE/'previews';directory.mkdir(parents=True,mode=0o700,exist_ok=True)
     for path in directory.glob('*.json'):
         if time.time()-path.stat().st_mtime>600:path.unlink()
     if len(list(directory.glob('*.json')))>=64:raise ValueError('too many native previews')
     value=dict(schema=4,profile='apx-portable-native-preview-v4',plan=plan,
-               description=description,created_at=int(time.time()))
+               description=description,created_at=int(time.time()),source_sha256=__import__('apx_portable_native').digest(source))
     atomic(directory/(plan['generation']+'.json'),value)
     return dict(can_create=True,target=plan['name'],description=description,size_gib=plan['size_gib'],
         message='Podes preparar o Windows. Depois confirma separadamente a instalação e o reinício.',
@@ -100,6 +102,8 @@ def dispatch(action,target,generation,lock):
     if action not in {'prepare','activate','rollback','retry','delete','boot'} or not NAME.fullmatch(target) or target=='hub':
         raise ValueError('unsupported portable native action')
     guid(generation);check_available(layout=False)
+    if (STATE/'source-activity.json').exists() and trusted(STATE/'source-activity.json').get('busy'):
+        raise ValueError('Aguarda a importação dos ficheiros Windows ou cancela-a no menu.')
     pending=control()
     if pending and (pending['pending_generation']!=generation or pending['pending_target']!=target):
         raise ValueError('another Windows transaction remains active')

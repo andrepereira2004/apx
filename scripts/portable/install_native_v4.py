@@ -50,6 +50,8 @@ def host(base):
     files={}
     for name in MODULES+('apx-portable-native.py',):
         path=Path('/usr/lib/apx')/name;files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+    for name in ('apx_portable_native_source.py','apx-native-source-service-v4.py','apx-native-source-client-v4.py'):
+        path=Path('/usr/lib/apx')/name;files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     for path in assets.iterdir():
         if path.is_file():files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
     base.write(assets/'release.json',json.dumps(dict(schema=4,profile='apx-portable-native-release-v4',
@@ -70,4 +72,26 @@ UMask=0077
 [Install]
 WantedBy=multi-user.target
 ''')
-    base.run('systemctl','enable','apx-portable-native-finalize.service')
+    base.write(Path('/etc/systemd/system/apx-native-source-v4.service'),'''[Unit]
+Description=APX authenticated Hub Windows media preparation
+After=local-fs.target apx-portable-native-finalize.service
+Before=apx-portable-graphical.service
+RequiresMountsFor=/var/lib/apx
+
+[Service]
+ExecStart=/usr/bin/python /usr/lib/apx/apx-native-source-service-v4.py
+Restart=on-failure
+RestartSec=2
+UMask=0077
+PrivateTmp=yes
+PrivateMounts=yes
+PrivateNetwork=yes
+ProtectSystem=full
+ProtectHome=yes
+MemoryMax=1G
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
+''')
+    base.run('systemctl','enable','apx-portable-native-finalize.service','apx-native-source-v4.service')

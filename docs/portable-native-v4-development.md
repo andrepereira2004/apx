@@ -83,8 +83,10 @@ an independent ext4 filesystem and can resume a failed job without mounting the
 normal root as its own system. Unknown layout changes stop before writes.
 
 Windows ISO/download licensing and hardware drivers are not copied from this PC.
-The future owner registers an official ISO/hash/index and optional verified driver
-archive through the Host console. WinPE and the Windows return helper are built
+After entering the working GUI, the owner selects an official ISO, verifies its
+hash, chooses a detected edition and optionally adds drivers in the Environments
+menu. Console registration remains an optional recovery tool. WinPE and the
+Windows return helper are built
 from repository C source using Arch-signed compiler packages in a temporary tool
 root; development packages do not enter Host or Environments. Windows owns its
 own user/OOBE/license/update lifecycle; APX adds a visible Return to Hub action.
